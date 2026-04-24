@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بروتوتايب ممر الحياة</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background: #f0f2f5; text-align: center; }
+        .header { background: #2c3e50; color: white; padding: 20px; }
+        .card { background: white; margin: 20px; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .btn-alert { background: #e74c3c; color: white; border: none; padding: 15px 30px; border-radius: 30px; font-size: 18px; font-weight: bold; cursor: pointer; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        #emergency-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(231, 76, 60, 0.9); color: white; justify-content: center; align-items: center; flex-direction: column; z-index: 1000; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>ممر الحياة الذكي 🚑</h1>
+    </div>
+    <div class="card">
+        <h3>نظام تنبيه السائقين</h3>
+        <p>اضغط على الزر لتجربة وصول تنبيه "إسعاف تقترب"</p>
+        <button class="btn-alert" onclick="showAlert()">تشغيل تجربة التنبيه</button>
+    </div>
+    <div id="emergency-overlay">
+        <h1 style="font-size: 50px;">🚨🚨🚨</h1>
+        <h2>انتباه: إسعاف تقترب!</h2>
+        <p>يرجى إخلاء المسار لجهة اليمين فوراً</p>
+        <button onclick="hideAlert()" style="background: white; color: red; border: none; padding: 10px 20px; border-radius: 10px;">إغلاق التنبيه</button>
+    </div>
+    <script>
+        function showAlert() {
+            document.getElementById('emergency-overlay').style.display = 'flex';
+            // محاكاة لصوت السرينة لو حابب
+            window.navigator.vibrate(500); 
+        }
+        function hideAlert() {
+            document.getElementById('emergency-overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مشروع ممر الطوارئ الذكي - Smart Life Pathway</title>
+    <style>
+        :root {
+            --main-red: #e74c3c;
+            --dark-blue: #2c3e50;
+            --safe-green: #27ae60;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        header {
+            background: var(--dark-blue);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--main-red);
+        }
+        .hero {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 50px;
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1587744350442-975196c738f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            color: white;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+        }
+        .alert-box {
+            background: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-right: 10px solid var(--main-red);
+            margin-top: -50px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-10px); }
+        .live-map {
+            background: #ddd;
+            height: 300px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px dashed var(--dark-blue);
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>ممر الحياة الذكي 🚑</h1>
+    <p>تكنولوجيا تنقذ الأرواح في شوارع مصر</p>
+</header>
+<section class="hero">
+    <div>
+        <h2>افسح الطريق.. بنقرة واحدة!</h2>
+        <p>نظام ذكي يربط سيارات الإسعاف بهواتف السائقين وشاشات الطرق لتسهيل المرور الفوري.</p>
+    </div>
+</section>
+<div class="container">
+    <div class="alert-box">
+        <h3>🚨 تنبيه مباشر (نموذج محاكاة)</h3>
+        <p style="color: var(--main-red); font-weight: bold;">انتباه: سيارة إسعاف تقترب منك على بعد 500 متر. يرجى التزام الحارة اليمنى.</p>
+    </div>
+    <h2 style="text-align: center; margin-top: 50px;">لماذا هذا المشروع؟</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>⏱️ سرعة الاستجابة</h3>
+            <p>تقليل وقت الوصول بنسبة تصل إلى 40% من خلال التوجيه الذكي.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🛡️ شبكة آمنة</h3>
+            <p>تكامل مستقبلي مع الشرطة والإطفاء لتأمين المدن بالكامل.</p>
+        </div>
+        <div class="feature-card">
+            <h3>📊 بيانات حية</h3>
+            <p>مراقبة لحظية لحالة الطرق وتدفق سيارات الطوارئ.</p>
+        </div>
+    </div>
+    <h2 style="text-align: center;">خارطة الطريق الحية</h2>
+    <div class="live-map">
+        [هنا تظهر خريطة تفاعلية تتبع مواقع الإسعاف والزحام]
+    </div>
+</div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ممر الحياة - السويس</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        body { font-family: sans-serif; margin: 0; background: #f0f2f5; }
+        .header { background: #2c3e50; color: white; padding: 15px; text-align: center; border-bottom: 4px solid #e74c3c; }
+        #map { 
+            height: 500px; 
+            width: 95%; 
+            margin: 20px auto; 
+            border-radius: 15px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .status-bar { background: white; padding: 10px; text-align: center; font-weight: bold; color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>نظام طوارئ السويس الذكي 🚑</h2>
+    </div>
+    <div class="status-bar">
+        📍 جاري مراقبة قطاع السويس الآن
+    </div>
+    <div id="map"></div>
+    <script>
+        // تحديد إحداثيات السويس والزووم (13 يعتبر مناسب لرؤية المدينة)
+        var suezCoords = [29.9668, 32.5498];
+        var map = L.map('map').setView(suezCoords, 13);
